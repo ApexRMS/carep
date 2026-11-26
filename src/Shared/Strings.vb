@@ -11,23 +11,23 @@ Module Strings
     Public Const NO_RESULT_SCENARIOS_ERROR As String = "There must be at least one selected result scenario to create this report."
 
     'Common column names
-    Public Const DATASHEET_SCENARIO_ID_COLUMN_NAME As String = "ScenarioID"
-    Public Const DATASHEET_STRATUM_ID_COLUMN_NAME As String = "StratumID"
-    Public Const DATASHEET_PLANT_ID_COLUMN_NAME As String = "PlantID"
-    Public Const DATASHEET_STAGE_ID_COLUMN_NAME As String = "StageID"
+    Public Const DATASHEET_SCENARIO_ID_COLUMN_NAME As String = "ScenarioId"
+    Public Const DATASHEET_STRATUM_ID_COLUMN_NAME As String = "StratumId"
+    Public Const DATASHEET_PLANT_ID_COLUMN_NAME As String = "PlantId"
+    Public Const DATASHEET_STAGE_ID_COLUMN_NAME As String = "StageId"
     Public Const DATASHEET_ITERATION_COLUMN_NAME As String = "Iteration"
     Public Const DATASHEET_TIMESTEP_COLUMN_NAME As String = "Timestep"
     Public Const DATASHEET_JULIAN_DAY_COLUMN_NAME As String = "JulianDay"
     Public Const DATASHEET_HOUR_COLUMN_NAME As String = "Hour"
 
     'Stratum Data Feed
-    Public Const DATAFEED_STRATUM_NAME As String = "CAREP_Stratum"
+    Public Const DATAFEED_STRATUM_NAME As String = "carep_Stratum"
 
     'Plant Data Feed
-    Public Const DATAFEED_PLANT_NAME As String = "CAREP_Plant"
+    Public Const DATAFEED_PLANT_NAME As String = "carep_Plant"
 
     'Run Control Data Feed
-    Public Const DATAFEED_RUN_CONTROL_NAME As String = "CAREP_RunControl"
+    Public Const DATAFEED_RUN_CONTROL_NAME As String = "carep_RunControl"
     Public Const DATASHEET_RUN_CONTROL_START_YEAR_COLUMN_NAME As String = "StartYear"
     Public Const DATASHEET_RUN_CONTROL_START_JULIAN_DAY_COLUMN_NAME As String = "StartJulianDay"
     Public Const DATASHEET_RUN_CONTROL_END_YEAR_COLUMN_NAME As String = "EndYear"
@@ -36,93 +36,93 @@ Module Strings
     Public Const DATASHEET_RUN_CONTROL_OUTPUT_LEVEL_COLUMN_NAME As String = "OutputLevel"
 
     'Snow Depth Data Feed
-    Public Const DATAFEED_SNOW_DEPTH_NAME As String = "CAREP_SNODEP"
+    Public Const DATAFEED_SNOW_DEPTH_NAME As String = "carep_SNODEP"
 
     'ADF Data Feed
-    Public Const DATAFEED_ADF_NAME As String = "CAREP_ADF"
+    Public Const DATAFEED_ADF_NAME As String = "carep_ADF"
 
     'BSA Data Feed
-    Public Const DATAFEED_BSA_NAME As String = "CAREP_BSA"
+    Public Const DATAFEED_BSA_NAME As String = "carep_BSA"
 
     'NDF Data Feed
-    Public Const DATAFEED_NDF_NAME As String = "CAREP_NDF"
+    Public Const DATAFEED_NDF_NAME As String = "carep_NDF"
 
     'PNIT Data Feed
-    Public Const DATAFEED_PNIT_NAME As String = "CAREP_PNIT"
+    Public Const DATAFEED_PNIT_NAME As String = "carep_PNIT"
 
     'PDEG Data Feed
-    Public Const DATAFEED_PDEG_NAME As String = "CAREP_PDEG"
+    Public Const DATAFEED_PDEG_NAME As String = "carep_PDEG"
 
     'FB Data Feed
-    Public Const DATAFEED_FB_NAME As String = "CAREP_FB"
+    Public Const DATAFEED_FB_NAME As String = "carep_FB"
 
     'DIET Data Feed
-    Public Const DATAFEED_DIET_NAME As String = "CAREP_DIET"
+    Public Const DATAFEED_DIET_NAME As String = "carep_DIET"
 
     'PCMAX Data Feed
-    Public Const DATAFEED_PCMAX_NAME As String = "CAREP_PCMAX"
+    Public Const DATAFEED_PCMAX_NAME As String = "carep_PCMAX"
 
     'ACT Data Feed  (Activity Budget)
     'Activity Budget  / Proportion Eating Multiplier
-    Public Const DATASHEET_ACT_PEM_NAME As String = "CAREP_ACT_PEM"
-    Public Const DATASHEET_ACT_NAME As String = "CAREP_ACT"
+    Public Const DATASHEET_ACT_PEM_NAME As String = "carep_ACTPEM"
+    Public Const DATASHEET_ACT_NAME As String = "carep_ACT"
 
     'RUMEN Data Feed
-    Public Const DATAFEED_RUMEN_NAME As String = "CAREP_RUMEN"
+    Public Const DATAFEED_RUMEN_NAME As String = "carep_RUMEN"
 
     'KP Data Feed
-    Public Const DATAFEED_KP_NAME As String = "CAREP_KP"
+    Public Const DATAFEED_KP_NAME As String = "carep_KP"
 
     'PCCIBY Data Feed
-    Public Const DATAFEED_PCCIBY_NAME As String = "CAREP_PCCIBY"
+    Public Const DATAFEED_PCCIBY_NAME As String = "carep_PCCIBY"
 
     'AR Data Feed
-    Public Const DATAFEED_AR_NAME As String = "CAREP_AR"
+    Public Const DATAFEED_AR_NAME As String = "carep_AR"
 
     'Stage Input Data Feed
-    Public Const DATAFEED_STAGE_INPUT_NAME As String = "CAREP_StageInput"
+    Public Const DATAFEED_STAGE_INPUT_NAME As String = "carep_StageInput"
 
     'PTARSUM Feed
-    Public Const DATAFEED_PTARSUM_NAME As String = "CAREP_PTARSUM"
+    Public Const DATAFEED_PTARSUM_NAME As String = "carep_PTARSUM"
 
     'PARA Feed
-    Public Const DATAFEED_PARA_NAME As String = "CAREP_PARA"
+    Public Const DATAFEED_PARA_NAME As String = "carep_PARA"
 
     'Location Input Data Feed
-    Public Const DATAFEED_LOCATION_NAME As String = "CAREP_Location"
+    Public Const DATAFEED_LOCATION_NAME As String = "carep_Location"
 
     'PREGLAC Data Feed
-    Public Const DATAFEED_PREGLAC_NAME As String = "CAREP_PREGLAC"
+    Public Const DATAFEED_PREGLAC_NAME As String = "carep_PREGLAC"
 
     'Out Hour data feed
-    Public Const DATAFEED_OUT_HOUR_NAME As String = "CAREP_OutHour"
+    Public Const DATAFEED_OUT_HOUR_NAME As String = "carep_OutHour"
 
     'Out Plant Hour data feed
-    Public Const DATAFEED_OUT_PLANT_HOUR_NAME As String = "CAREP_OutPlantHour"
+    Public Const DATAFEED_OUT_PLANT_HOUR_NAME As String = "carep_OutPlantHour"
 
     'Out Plant Timestep
-    Public Const DATAFEED_OUT_PLANT_TIMESTEP_NAME As String = "CAREP_OutPlantTimestep"
+    Public Const DATAFEED_OUT_PLANT_TIMESTEP_NAME As String = "carep_OutPlantTimestep"
 
     'Out Plant Within Timestep
-    Public Const DATAFEED_OUT_PLANT_WITHIN_TIMESTEP_NAME As String = "CAREP_OutPlantWithinTimestep"
+    Public Const DATAFEED_OUT_PLANT_WITHIN_TIMESTEP_NAME As String = "carep_OutPlantWithinTimestep"
 
     'Out Stage Timestep
-    Public Const DATAFEED_OUT_STAGE_TIMESTEP_NAME As String = "CAREP_OutStageTimestep"
+    Public Const DATAFEED_OUT_STAGE_TIMESTEP_NAME As String = "carep_OutStageTimestep"
 
     'Out Stratum Plant Timestep
-    Public Const DATAFEED_OUT_STRATUM_PLANT_TIMESTEP_NAME As String = "CAREP_OutStratumPlantTimestep"
+    Public Const DATAFEED_OUT_STRATUM_PLANT_TIMESTEP_NAME As String = "carep_OutStratumPlantTimestep"
 
     'Out Stratum Lact Timestep
-    Public Const DATAFEED_OUT_STRATUM_LACT_TIMESTEP_NAME As String = "CAREP_OutStratumLactTimestep"
+    Public Const DATAFEED_OUT_STRATUM_LACT_TIMESTEP_NAME As String = "carep_OutStratumLactTimestep"
 
     'Out Stratum Timestep
-    Public Const DATAFEED_OUT_STRATUM_TIMESTEP_NAME As String = "CAREP_OutStratumTimestep"
+    Public Const DATAFEED_OUT_STRATUM_TIMESTEP_NAME As String = "carep_OutStratumTimestep"
 
     'Out Timestep
-    Public Const DATAFEED_OUT_TIMESTEP_NAME As String = "CAREP_OutTimestep"
+    Public Const DATAFEED_OUT_TIMESTEP_NAME As String = "carep_OutTimestep"
 
     'OTHER Data Feed
-    Public Const DATAFEED_OTHER_NAME As String = "CAREP_OTHER"
+    Public Const DATAFEED_OTHER_NAME As String = "carep_OTHER"
     Public Const IN_OTHER_AGE_COLUMN_NAME As String = "AGE"
     Public Const IN_OTHER_CALFFATE_COLUMN_NAME As String = "CALFFATE"
     Public Const IN_OTHER_DEBY_COLUMN_NAME As String = "DEBY"
@@ -182,20 +182,20 @@ Module Strings
     Public Const IN_OTHER_PROMOBRT_COLUMN_NAME As String = "PROMOBRT"
     Public Const IN_OTHER_PRUMDRY_COLUMN_NAME As String = "PRUMDRY"
     Public Const IN_OTHER_PRUMGUT_COLUMN_NAME As String = "PRUMGUT"
-    Public Const IN_OTHER_PTPCW_XMAX_COLUMN_NAME As String = "PTPCW_XMAX"
-    Public Const IN_OTHER_PTPCW_XMIN_COLUMN_NAME As String = "PTPCW_XMIN"
-    Public Const IN_OTHER_PTPCW_YMAX_COLUMN_NAME As String = "PTPCW_YMAX"
-    Public Const IN_OTHER_PTPCW_YMIN_COLUMN_NAME As String = "PTPCW_YMIN"
+    Public Const IN_OTHER_PTPCW_XMAX_COLUMN_NAME As String = "PTPCWXMAX"
+    Public Const IN_OTHER_PTPCW_XMIN_COLUMN_NAME As String = "PTPCWXMIN"
+    Public Const IN_OTHER_PTPCW_YMAX_COLUMN_NAME As String = "PTPCWYMAX"
+    Public Const IN_OTHER_PTPCW_YMIN_COLUMN_NAME As String = "PTPCWYMIN"
     Public Const IN_OTHER_PTPNDIG_COLUMN_NAME As String = "PTPNDIG"
     Public Const IN_OTHER_PUPN_COLUMN_NAME As String = "PUPN"
     Public Const IN_OTHER_PWATIN_COLUMN_NAME As String = "PWATIN"
     Public Const IN_OTHER_PWATMAX_COLUMN_NAME As String = "PWATMAX"
     Public Const IN_OTHER_PFATIN_COLUMN_NAME As String = "PFATIN"
     Public Const IN_OTHER_PPROIN_COLUMN_NAME As String = "PPROIN"
-    Public Const IN_OTHER_RNCCTAN_XMAX_COLUMN_NAME As String = "RNCCTAN_XMAX"
-    Public Const IN_OTHER_RNCCTAN_XMIN_COLUMN_NAME As String = "RNCCTAN_XMIN"
-    Public Const IN_OTHER_RNCCTAN_YMAX_COLUMN_NAME As String = "RNCCTAN_YMAX"
-    Public Const IN_OTHER_RNCCTAN_YMIN_COLUMN_NAME As String = "RNCCTAN_YMIN"
+    Public Const IN_OTHER_RNCCTAN_XMAX_COLUMN_NAME As String = "RNCCTANXMAX"
+    Public Const IN_OTHER_RNCCTAN_XMIN_COLUMN_NAME As String = "RNCCTANXMIN"
+    Public Const IN_OTHER_RNCCTAN_YMAX_COLUMN_NAME As String = "RNCCTANYMAX"
+    Public Const IN_OTHER_RNCCTAN_YMIN_COLUMN_NAME As String = "RNCCTANYMIN"
     Public Const IN_OTHER_SDPROP_COLUMN_NAME As String = "SDPROP"
     Public Const IN_OTHER_STDAYAN_COLUMN_NAME As String = "STDAYAN"
     Public Const IN_OTHER_STDAYCT_COLUMN_NAME As String = "STDAYCT"

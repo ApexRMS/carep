@@ -21,7 +21,7 @@ Class StratumMultiKeyHelper
 
     Public Sub New(ByVal stratumDataSheet As DataSheet)
 
-        Debug.Assert(stratumDataSheet.Name = "CAREP_Stratum")
+        Debug.Assert(stratumDataSheet.Name = "carep_Stratum")
         Me.m_Project = stratumDataSheet.Project
 
         For Each dr As DataRow In stratumDataSheet.GetData.Rows
@@ -30,9 +30,9 @@ Class StratumMultiKeyHelper
 
             Dim key As String = String.Format(
                 "{0}-{1}-{2}",
-                dr("StratumLabelXID"),
-                dr("StratumLabelYID"),
-                dr("StratumLabelZID"))
+                dr("StratumLabelXId"),
+                dr("StratumLabelYId"),
+                dr("StratumLabelZId"))
 
             Me.m_MultiToSingle.Add(key, sid)
             Me.m_SingleToMulti.Add(sid, key)

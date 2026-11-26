@@ -106,6 +106,62 @@ Partial Class CAREPTransformer
 
         End Using
 
+        Me.InitializeOutputRowProcessors()
+
+    End Sub
+
+    ''' <summary>
+    ''' Assigns the row processors that translate the index values written by the model variables into primary key IDs
+    ''' </summary>
+    ''' <remarks>
+    ''' The writing routines write indexes rather than primary key IDs.  In SyncroSim 2.x this translation was done by custom
+    ''' output data sheet classes when the data was auto-saved.  Those hooks no longer exist, so the translation is now done as
+    ''' each row is written.
+    ''' </remarks>
+    Private Sub InitializeOutputRowProcessors()
+
+        Dim trxstrat As New IDTranslator(Me.Project.GetDataSheet(DATAFEED_STRATUM_NAME))
+        Dim trxplant As New IDTranslator(Me.Project.GetDataSheet(DATAFEED_PLANT_NAME))
+        Dim trxmulti As New StratumMultiKeyHelper(Me.Project.GetDataSheet(DATAFEED_STRATUM_NAME))
+
+        Dim TranslatePlant As Action(Of DataRow) =
+            Sub(dr As DataRow)
+                Dim plantindex As Integer = CInt(dr(DATASHEET_PLANT_ID_COLUMN_NAME))
+                dr(DATASHEET_PLANT_ID_COLUMN_NAME) = trxplant.PKIDFromIndex(plantindex)
+            End Sub
+
+        Dim TranslateStratum As Action(Of DataRow) =
+            Sub(dr As DataRow)
+
+                Dim stratumindex As Integer = CInt(dr(DATASHEET_STRATUM_ID_COLUMN_NAME))
+                Dim stratumid As Integer = trxstrat.PKIDFromIndex(stratumindex)
+
+                dr(DATASHEET_STRATUM_ID_COLUMN_NAME) = stratumid
+
+                Dim x As Integer = 0
+                Dim y As Integer = 0
+                Dim z As Integer = 0
+
+                trxmulti.GetMultiKeys(stratumid, x, y, z)
+
+                dr("StratumLabelXId") = x
+                dr("StratumLabelYId") = y
+                dr("StratumLabelZId") = z
+
+            End Sub
+
+        otOUT_PLANT_HOUR.RowProcessor = TranslatePlant
+        otOUT_PLANT_TIMESTEP.RowProcessor = TranslatePlant
+        otOUT_PLANT_WITHIN_TIMESTEP.RowProcessor = TranslatePlant
+        otOUT_STRATUM_TIMESTEP.RowProcessor = TranslateStratum
+        otOUT_STRATUM_LACT_TIMESTEP.RowProcessor = TranslateStratum
+
+        otOUT_STRATUM_PLANT_TIMESTEP.RowProcessor =
+            Sub(dr As DataRow)
+                TranslateStratum(dr)
+                TranslatePlant(dr)
+            End Sub
+
     End Sub
 
 End Class

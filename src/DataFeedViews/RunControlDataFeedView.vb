@@ -27,7 +27,7 @@ Class RunControlDataFeedView
     End Sub
 
     Private Sub ButtonClearAll_Click(sender As System.Object, e As System.EventArgs) Handles ButtonClearAll.Click
-        Me.DataFeed.GetDataSheet("CAREP_RunControl").ClearData()
+        Me.DataFeed.GetDataSheet(DATAFEED_RUN_CONTROL_NAME).ClearData()
     End Sub
 
 End Class

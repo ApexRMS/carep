@@ -9,55 +9,134 @@ Imports System.Reflection
 Imports SyncroSim.Core
 
 <ObfuscationAttribute(Exclude:=True, ApplyToMembers:=False)>
-Class CAREPUpdates
-    Inherits UpdateProvider
+Partial Class CAREPUpdates
+    Inherits DotNetUpdateProvider
 
     ''' <summary>
-    ''' Performs the database updates for Caribou Cumulative Effects
+    ''' Final update to move a library from carep v2 (CAREP_ tables, schema version 1) to carep v3.
     ''' </summary>
-    ''' <param name="store"></param>
-    ''' <param name="currentSchemaVersion"></param>
     ''' <remarks>
+    ''' Libraries from carep 2.1.27 or later already include the CAREP_OTHER fields that were added by
+    ''' the last v2 schema update, so no further data changes are needed.  This update renames the
+    ''' tables to the lower case package prefix, renames the columns that no longer match the SyncroSim
+    ''' v3 naming rules, adds primary keys to the output tables, and recreates the indexes.
     ''' </remarks>
-    Public Overrides Sub PerformUpdate(store As DataStore, currentSchemaVersion As Integer)
+    <Update(0.101, "This is the final update to move from v2 to v3")>
+    Public Shared Sub Update_0_101(ByVal store As DataStore)
 
-        If (currentSchemaVersion < 1) Then
-            CAREP0000001(store)
+        RenameTablesWithPrefix(store, "CAREP_", "carep_")
+
+        'Object names can no longer contain underscores
+        If (store.TableExists("carep_ACT_PEM")) Then
+            store.ExecuteNonQuery("ALTER TABLE carep_ACT_PEM RENAME TO carep_ACTPEM")
         End If
+
+        'Primary key names now follow the <DataSheetName>Id convention
+        If (store.TableExists("carep_SNODEP")) Then
+            store.ExecuteNonQuery("ALTER TABLE carep_SNODEP RENAME COLUMN SnowDepthID TO SNODEPId")
+        End If
+
+        If (store.TableExists("carep_ACTPEM")) Then
+            store.ExecuteNonQuery("ALTER TABLE carep_ACTPEM RENAME COLUMN ACT_PEM_ID TO ACTPEMId")
+        End If
+
+        If (store.TableExists("carep_OTHER")) Then
+
+            For Each c As String In New String() {"PTPCW", "RNCCTAN"}
+                For Each a As String In New String() {"X", "Y"}
+                    For Each m As String In New String() {"MAX", "MIN"}
+                        store.ExecuteNonQuery(String.Format("ALTER TABLE carep_OTHER RENAME COLUMN {0}_{1}{2} TO {0}{1}{2}", c, a, m))
+                    Next
+                Next
+            Next
+
+        End If
+
+        If (store.TableExists("carep_OutTimestep")) Then
+            store.ExecuteNonQuery("ALTER TABLE carep_OutTimestep RENAME COLUMN STRATUM_ID TO STRATUMID")
+        End If
+
+        'The v2 output tables had no primary key, so rebuild them
+        Dim outputs As String() = New String() {
+            "OutHour", "OutPlantHour", "OutPlantTimestep", "OutPlantWithinTimestep", "OutStageTimestep",
+            "OutStratumLactTimestep", "OutStratumPlantTimestep", "OutStratumTimestep", "OutTimestep"}
+
+        For Each o As String In outputs
+            AddPrimaryKeyColumn(store, "carep_" & o, o & "Id")
+        Next
+
+        'Recreate the indexes using the v3 names and columns
+        Const RTT As String = "ScenarioId,Iteration,Timestep"
+        Const RI As String = "ScenarioId,Iteration"
+        Const STR As String = ",StratumId,StratumLabelXId,StratumLabelYId,StratumLabelZId"
+
+        Dim indexes As String(,) = New String(,) {
+            {"SNODEP", RTT}, {"FB", RTT}, {"DIET", RTT}, {"ADF", RTT}, {"BSA", RTT}, {"NDF", RTT},
+            {"PNIT", RTT}, {"PDEG", RTT}, {"RUMEN", RI}, {"KP", RTT}, {"PCCIBY", RTT}, {"PCMAX", RTT},
+            {"AR", RI}, {"StageInput", RI}, {"PTARSUM", RTT}, {"PARA", RTT}, {"Location", RTT},
+            {"PREGLAC", RI}, {"OTHER", RI}, {"ACT", RTT},
+            {"OutHour", RTT & STR},
+            {"OutPlantHour", RTT & ",PlantId"},
+            {"OutPlantTimestep", RTT & ",PlantId"},
+            {"OutPlantWithinTimestep", RTT & ",PlantId"},
+            {"OutStageTimestep", RTT & ",StageId"},
+            {"OutStratumLactTimestep", RTT & STR},
+            {"OutStratumPlantTimestep", RTT & STR & ",PlantId"},
+            {"OutStratumTimestep", RTT & STR},
+            {"OutTimestep", RTT}
+        }
+
+        For i As Integer = 0 To indexes.GetLength(0) - 1
+
+            Dim table As String = "carep_" & indexes(i, 0)
+
+            If (store.TableExists(table)) Then
+                store.ExecuteNonQuery("DROP INDEX IF EXISTS CAREP_" & indexes(i, 0) & "_Index")
+                store.ExecuteNonQuery("DROP INDEX IF EXISTS carep_" & indexes(i, 0) & "_Index")
+                CreateIndex(store, table, indexes(i, 1).Split(","c))
+            End If
+
+        Next
+
+        store.ExecuteNonQuery("UPDATE core_Chart SET Criteria = REPLACE(Criteria, 'CAREP_', 'carep_')")
 
     End Sub
 
     ''' <summary>
-    ''' CAREP0000001
+    ''' Rebuilds a table so that it has an auto-increment primary key as its first column
     ''' </summary>
-    ''' <param name="store"></param>
-    ''' <remarks>
-    ''' Adds fields to the following tables:
-    ''' 
-    ''' CAREP_OTHER
-    ''' 
-    ''' </remarks>
-    Private Shared Sub CAREP0000001(ByVal store As DataStore)
+    Private Shared Sub AddPrimaryKeyColumn(ByVal store As DataStore, ByVal tableName As String, ByVal keyName As String)
 
-        If (store.TableExists("CAREP_OTHER")) Then
-
-            ' Add support for  Baseline Cow Weight for Milk Production 
-            store.ExecuteNonQuery("ALTER TABLE CAREP_OTHER ADD COLUMN WTTMLKPR DOUBLE")
-            store.ExecuteNonQuery("update CAREP_OTHER set WTTMLKPR = 110")
-
-            'Add support for Bite Size ratio compensation
-            store.ExecuteNonQuery("ALTER TABLE CAREP_OTHER ADD COLUMN BITESZADULT Integer")
-            store.ExecuteNonQuery("update CAREP_OTHER set BITESZADULT = 3")
-
-            store.ExecuteNonQuery("ALTER TABLE CAREP_OTHER ADD COLUMN BITESZCOEF1 DOUBLE")
-            store.ExecuteNonQuery("update CAREP_OTHER set BITESZCOEF1 = 0.2273")
-
-            store.ExecuteNonQuery("ALTER TABLE CAREP_OTHER ADD COLUMN BITESZCOEF2  DOUBLE")
-            store.ExecuteNonQuery("update CAREP_OTHER set BITESZCOEF2  = 0.354")
-
+        If (Not store.TableExists(tableName)) Then
+            Return
         End If
+
+        Dim info As DataTable = store.CreateDataTableFromQuery("PRAGMA table_info(" & tableName & ")", "TableInfo")
+        Dim defs As New List(Of String)
+        Dim names As New List(Of String)
+
+        For Each dr As DataRow In info.Rows
+
+            Dim n As String = CStr(dr("name"))
+
+            If (String.Compare(n, keyName, StringComparison.OrdinalIgnoreCase) = 0) Then
+                Return
+            End If
+
+            names.Add("[" & n & "]")
+            defs.Add("[" & n & "] " & CStr(dr("type")))
+
+        Next
+
+        Dim tmp As String = tableName & "_pk_tmp"
+        Dim cols As String = String.Join(",", names)
+
+        store.ExecuteNonQuery("DROP TABLE IF EXISTS [" & tmp & "]")
+        store.ExecuteNonQuery("CREATE TABLE [" & tmp & "]([" & keyName & "] INTEGER PRIMARY KEY AUTOINCREMENT," & String.Join(",", defs) & ")")
+        store.ExecuteNonQuery("INSERT INTO [" & tmp & "](" & cols & ") SELECT " & cols & " FROM [" & tableName & "]")
+        store.ExecuteNonQuery("DROP TABLE [" & tableName & "]")
+        store.ExecuteNonQuery("ALTER TABLE [" & tmp & "] RENAME TO [" & tableName & "]")
 
     End Sub
 
 End Class
-

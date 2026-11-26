@@ -10,8 +10,10 @@
     <AssemblyName>SyncroSim.CaribouEnergyProtein</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>Windows</MyType>
-    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <TargetFrameworkProfile />
+    <SsimBin Condition="'$(SsimBin)' == '' And Exists('..\..\ssimbin3\SyncroSim.Core.dll')">..\..\ssimbin3\</SsimBin>
+    <SsimBin Condition="'$(SsimBin)' == ''">C:\Program Files\SyncroSim\</SsimBin>
   </PropertyGroup>
   <PropertyGroup>
     <OptionExplicit>On</OptionExplicit>
@@ -76,21 +78,14 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="SyncroSim.Apex">
+      <HintPath>$(SsimBin)SyncroSim.Apex.dll</HintPath>
+    </Reference>
     <Reference Include="SyncroSim.Core">
-      <HintPath>..\..\ssimbin\SyncroSim.Core.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>$(SsimBin)SyncroSim.Core.dll</HintPath>
     </Reference>
     <Reference Include="SyncroSim.Core.Forms">
-      <HintPath>..\..\ssimbin\SyncroSim.Core.Forms.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="SyncroSim.StochasticTime">
-      <HintPath>..\..\ssimbin\SyncroSim.StochasticTime.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="SyncroSim.StochasticTime.Forms">
-      <HintPath>..\..\ssimbin\SyncroSim.StochasticTime.Forms.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>$(SsimBin)SyncroSim.Core.Forms.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -173,12 +168,6 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="DataSheets\OutPlantHourDataSheet.vb" />
-    <Compile Include="DataSheets\OutPlantTimestepDataSheet.vb" />
-    <Compile Include="DataSheets\OutPlantWithinTimestepDataSheet.vb" />
-    <Compile Include="DataSheets\OutStratumLactTimestepDataSheet.vb" />
-    <Compile Include="DataSheets\OutStratumPlantTimestepDataSheet.vb" />
-    <Compile Include="DataSheets\OutStratumTimestepDataSheet.vb" />
     <Compile Include="Shared\ReportUtilities.vb" />
     <Compile Include="DataFeedViews\RunControlDataFeedView.Designer.vb">
       <DependentUpon>RunControlDataFeedView.vb</DependentUpon>
@@ -205,7 +194,7 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <None Include="package.config" />
+    <None Include="package.xml" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>

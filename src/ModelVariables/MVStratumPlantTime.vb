@@ -200,9 +200,9 @@ Class MVStratumPlantTime
 
                     End Function
 
-                Dim SLXList As List(Of Integer) = GetMultiKeyList("CAREP_StratumLabelX", "StratumLabelXID")
-                Dim SLYList As List(Of Integer) = GetMultiKeyList("CAREP_StratumLabelY", "StratumLabelYID")
-                Dim SLZList As List(Of Integer) = GetMultiKeyList("CAREP_StratumLabelZ", "StratumLabelZID")
+                Dim SLXList As List(Of Integer) = GetMultiKeyList("carep_StratumLabelX", "StratumLabelXId")
+                Dim SLYList As List(Of Integer) = GetMultiKeyList("carep_StratumLabelY", "StratumLabelYId")
+                Dim SLZList As List(Of Integer) = GetMultiKeyList("carep_StratumLabelZ", "StratumLabelZId")
 
                 For Each x As Integer In SLXList
                     For Each y As Integer In SLYList
@@ -213,9 +213,9 @@ Class MVStratumPlantTime
                                 Dim msg As String = String.Format(
                                     "No stratum has been defined for:" & vbCrLf & vbCrLf &
                                     "Vegetation Type: {0}Climate Zone: {1}Development: {2}",
-                                    m_StratumMultiKeyHelper.Project.GetDataSheet("CAREP_StratumLabelX").ValidationTable.GetDisplayName(x) & vbCrLf,
-                                    m_StratumMultiKeyHelper.Project.GetDataSheet("CAREP_StratumLabelY").ValidationTable.GetDisplayName(y) & vbCrLf,
-                                    m_StratumMultiKeyHelper.Project.GetDataSheet("CAREP_StratumLabelZ").ValidationTable.GetDisplayName(z))
+                                    m_StratumMultiKeyHelper.Project.GetDataSheet("carep_StratumLabelX").ValidationTable.GetDisplayName(x) & vbCrLf,
+                                    m_StratumMultiKeyHelper.Project.GetDataSheet("carep_StratumLabelY").ValidationTable.GetDisplayName(y) & vbCrLf,
+                                    m_StratumMultiKeyHelper.Project.GetDataSheet("carep_StratumLabelZ").ValidationTable.GetDisplayName(z))
 
                                 Throw New ArgumentException(msg)
 
@@ -238,10 +238,10 @@ Class MVStratumPlantTime
                                     "Values for stratum are defined more than once for:" & vbCrLf & vbCrLf &
                                     "Property: {0}Vegetation Type: {1}Climate Zone: {2}Development: {3}Plant: {4}Year: {5}",
                                     Me.DisplayName & vbCrLf,
-                                    m_StratumMultiKeyHelper.Project.GetDataSheet("CAREP_StratumLabelX").ValidationTable.GetDisplayName(x) & vbCrLf,
-                                    m_StratumMultiKeyHelper.Project.GetDataSheet("CAREP_StratumLabelY").ValidationTable.GetDisplayName(y) & vbCrLf,
-                                    m_StratumMultiKeyHelper.Project.GetDataSheet("CAREP_StratumLabelZ").ValidationTable.GetDisplayName(z) & vbCrLf,
-                                    m_StratumMultiKeyHelper.Project.GetDataSheet("CAREP_Plant").ValidationTable.GetDisplayName(PlantId) & vbCrLf,
+                                    m_StratumMultiKeyHelper.Project.GetDataSheet("carep_StratumLabelX").ValidationTable.GetDisplayName(x) & vbCrLf,
+                                    m_StratumMultiKeyHelper.Project.GetDataSheet("carep_StratumLabelY").ValidationTable.GetDisplayName(y) & vbCrLf,
+                                    m_StratumMultiKeyHelper.Project.GetDataSheet("carep_StratumLabelZ").ValidationTable.GetDisplayName(z) & vbCrLf,
+                                    m_StratumMultiKeyHelper.Project.GetDataSheet("carep_Plant").ValidationTable.GetDisplayName(PlantId) & vbCrLf,
                                     timestep)
 
                                 Throw New ArgumentException(msg)

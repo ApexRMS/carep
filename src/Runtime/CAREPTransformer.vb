@@ -7,7 +7,7 @@
 
 Imports System.Math
 Imports System.Reflection
-Imports SyncroSim.StochasticTime
+Imports SyncroSim.Core
 
 <ObfuscationAttribute(Exclude:=True, ApplyToMembers:=False)>
 Class CAREPTransformer

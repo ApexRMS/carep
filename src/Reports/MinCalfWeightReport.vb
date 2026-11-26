@@ -19,9 +19,9 @@ Class MinCalfWeightReport
         Dim data As DataTable = Me.GetReportData()
 
         If (exportType = ExportType.ExcelFile) Then
-            ExportTransformer.ExcelExport(location, columns, data, "Minimal - Calf Weight")
+            Me.ExportToExcel(location, columns, data, "Minimal - Calf Weight")
         Else
-            ExportTransformer.CSVExport(location, columns, data)
+            Me.ExportToCSVFile(location, columns, data)
             FormsUtilities.InformationMessageBox("Data saved to '{0}'.", location)
         End If
 
@@ -73,8 +73,8 @@ Class MinCalfWeightReport
             "WTFAT, " &
             "AGE, " &
             "CASE CAST(CALFFATE AS INTEGER) WHEN 1 THEN 'No Calf' WHEN 2 THEN 'Lactating' WHEN 3 THEN 'Post Natal Weaner' WHEN 4 THEN 'Summer Weaner' WHEN 5 THEN 'Early Weaner' WHEN 6 THEN 'Normal Weaner' WHEN 7 THEN 'Extended Lactator' WHEN 8 THEN 'In Utero' END AS CALFFATETEXT " &
-            "FROM CAREP_OutTimestep WHERE ScenarioID IN ({0})",
-            Me.CreateActiveResultScenarioFilter())
+            "FROM carep_OutTimestep WHERE ScenarioID IN ({0})",
+            Me.ExportCreateActiveResultScenarioFilter())
 
         Using store As DataStore = Me.Library.CreateDataStore()
 

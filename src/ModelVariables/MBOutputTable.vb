@@ -19,6 +19,31 @@ Class MBOutputTable(Of T)
     Private m_ModelVariables() As ModelVariable(Of T)
     Private m_bOutputRequired As Boolean = True
     Private m_sDisplayName As String
+    Private m_RowProcessor As Action(Of DataRow)
+
+    ''' <summary>
+    ''' Gets or sets an optional action applied to each row after it is written (e.g. to translate indexes to primary key IDs)
+    ''' </summary>
+    Public Property RowProcessor As Action(Of DataRow)
+        Get
+            Return Me.m_RowProcessor
+        End Get
+        Set(value As Action(Of DataRow))
+            Me.m_RowProcessor = value
+        End Set
+    End Property
+
+    Private Sub ProcessNewRows(ByVal firstRow As Integer)
+
+        If (Me.m_RowProcessor Is Nothing) Then
+            Return
+        End If
+
+        For i As Integer = firstRow To Me.m_DataSource.Rows.Count - 1
+            Me.m_RowProcessor(Me.m_DataSource.Rows(i))
+        Next
+
+    End Sub
 
     Public ReadOnly Property DataSource As DataTable
         Get
@@ -186,7 +211,9 @@ Class MBOutputTable(Of T)
         'Pass the MBOutputTable itself to its first ModelVariable, so that this ModelVariable
         'can figure out the number of rows to create in the database and then append the
         'values to each row for the remaining ModelVariables
+        Dim first As Integer = Me.m_DataSource.Rows.Count
         m_ModelVariables(0).Write(Me)
+        Me.ProcessNewRows(first)
     End Sub
     ''' <summary>
     ''' Writes the values for all ModelVariables to the DataTable
@@ -196,7 +223,9 @@ Class MBOutputTable(Of T)
     ''' </remarks>
     Public Sub Write(ByVal otherFieldValues() As Integer)
         m_OtherFieldValues = otherFieldValues
+        Dim first As Integer = Me.m_DataSource.Rows.Count
         m_ModelVariables(0).Write(Me)
+        Me.ProcessNewRows(first)
     End Sub
 
     ''' <summary>
@@ -209,7 +238,9 @@ Class MBOutputTable(Of T)
     ''' <remarks></remarks>
     Public Sub Write(ByVal otherFieldValues() As Integer, ByVal minLastIndex As Integer, ByVal maxLastIndex As Integer)
         m_OtherFieldValues = otherFieldValues
+        Dim first As Integer = Me.m_DataSource.Rows.Count
         m_ModelVariables(0).Write(Me, minLastIndex, maxLastIndex)
+        Me.ProcessNewRows(first)
     End Sub
 
 End Class

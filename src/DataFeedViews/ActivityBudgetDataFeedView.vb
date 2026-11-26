@@ -27,18 +27,12 @@ Class ActivityBudgetDataFeedView
 
         MyBase.InitializeView()
 
-        Dim pemView As SingleRowDataFeedView = Me.Session.CreateSingleRowDataFeedView(Me.Scenario, Me.ControllingScenario)
+        Dim pemView As DataFeedView = Me.Session.CreateSingleRowDataFeedView(Me.Scenario, Me.ControllingScenario)
         Me.PanelProportionEatingMultiplier.Controls.Add(pemView)
 
         Dim actBudgetView As DataFeedView = Me.Session.CreateMultiRowDataFeedView(Me.Scenario, Me.ControllingScenario)
         Me.PanelActivityBudget.Controls.Add(actBudgetView)
 
-        'The single row view has four rows and no space to have more or less.  To make this look
-        'good we only want to show the cell borders.  If we also show the border it will conflict 
-        'with the top and bottom rows.
-
-        pemView.ShowBorder = False
-        pemView.PaintGridCellBorders = True
 
     End Sub
 
