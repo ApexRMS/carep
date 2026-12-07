@@ -24,7 +24,7 @@ Class MVStratum_ID_Time
 
         Debug.Assert(Me.Values.Count > 0)
 
-        'Only load new values if values exist for this filter; otherwise keep the values from the previous filter
+        'Load the rows for the most recent iteration that has data (see GetSourceIteration in ModelUtilities)
         'Note that we also need to check for a NULL RUN value, and if it is NULL, only use it if there has not already
         'been a value set at that location.  In other words, runs with explicit values always supercede runs with NULL
         'values.  DEVTODO: It would be nice to put this in the base class, but the base class doesn't know what a RUN
@@ -32,7 +32,8 @@ Class MVStratum_ID_Time
 
         Dim sourceDataView As New DataView
         sourceDataView.Table = Me.MVSource.SourceDataTable
-        sourceDataView.RowFilter = String.Format("(Iteration={0} OR Iteration IS NULL)", sourceFilterValues(0))
+        Dim sourceIteration As Integer = GetSourceIteration(sourceDataView.Table, sourceFilterValues(0), Nothing)
+        sourceDataView.RowFilter = String.Format("(Iteration={0} OR Iteration IS NULL)", sourceIteration)
 
         If sourceDataView.Count > 0 Then
 

@@ -161,7 +161,7 @@ Class MVTime
     ''' <remarks>Overrides method in base class to convert Year and Jday in source data to timestep</remarks>
     Public Overrides Sub Load(ByVal sourceFilterValues As Integer())
 
-        'Only load new values if values exist for this filter; otherwise keep the values from the previous filter
+        'Load the rows for the most recent iteration that has data (see GetSourceIteration in ModelUtilities)
         'Note that we also need to check for a NULL RUN value, and if it is NULL, only use it if there has not already
         'been a value set at that location.  In other words, runs with explicit values always supercede runs with NULL
         'values.  DEVTODO: It would be nice to put this in the base class, but the base class doesn't know what a RUN
@@ -169,7 +169,9 @@ Class MVTime
 
         Dim sourceDataView As New DataView
         sourceDataView.Table = Me.m_mvSource.SourceDataTable
-        sourceDataView.RowFilter = String.Format("(Iteration={0} OR Iteration IS NULL) AND (Timestep <= {1} OR Timestep IS NULL)", sourceFilterValues(0), MVTime.m_EndYear)
+        Dim timestepFilter As String = String.Format("(Timestep <= {0} OR Timestep IS NULL)", MVTime.m_EndYear)
+        Dim sourceIteration As Integer = GetSourceIteration(sourceDataView.Table, sourceFilterValues(0), timestepFilter)
+        sourceDataView.RowFilter = String.Format("(Iteration={0} OR Iteration IS NULL) AND {1}", sourceIteration, timestepFilter)
 
         If sourceDataView.Count > 0 Then
 

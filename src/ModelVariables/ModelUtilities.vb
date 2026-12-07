@@ -7,6 +7,10 @@
 
 Module ModelUtilities
 
+    'For each input datasheet, the iterations that had no rows of their own and the earlier iteration whose rows
+    'they used instead (iteration -> earlier iteration).  Filled in by GetSourceIteration and reported in the run log.
+    Private ReadOnly m_EarlierIterationInputs As New Dictionary(Of String, SortedDictionary(Of Integer, Integer))
+
     ''' <summary>
     ''' Gets the year to copy data from for the specified year
     ''' </summary>
@@ -695,5 +699,158 @@ Module ModelUtilities
             mv3Double.Dimensions(2).MaxIndex)
 
     End Sub
+
+    ''' <summary>
+    ''' Gets the iteration whose input rows apply to the specified iteration
+    ''' </summary>
+    ''' <param name="sourceDataTable">The input data, which must have an Iteration column</param>
+    ''' <param name="iteration">The iteration being simulated</param>
+    ''' <param name="otherConditions">Any other row filter conditions, or Nothing</param>
+    ''' <returns>The iteration whose rows should be loaded</returns>
+    ''' <remarks>
+    ''' Rows with no iteration apply to every iteration, and rows for a specific iteration also apply to later
+    ''' iterations that have no rows of their own.  The model variables used to get this by keeping the values
+    ''' loaded for the previous iteration, but when SyncroSim splits a run's iterations across jobs, each job
+    ''' starts at its own first iteration and has nothing to keep.  Working it out from the data gives every
+    ''' iteration the same values however the run is split, and the same values as a single process run.
+    ''' Iterations always start at 1 (see NormalizeRunControl), so rows for earlier iterations are ignored.
+    ''' If no rows apply, the specified iteration is returned and the caller finds nothing to load.
+    ''' </remarks>
+    Public Function GetSourceIteration(
+        ByVal sourceDataTable As DataTable,
+        ByVal iteration As Integer,
+        ByVal otherConditions As String) As Integer
+
+        Dim rowFilter As String = String.Format(
+            "(({0} >= 1 AND {0} <= {1}) OR {0} IS NULL)",
+            DATASHEET_ITERATION_COLUMN_NAME, iteration)
+
+        If (otherConditions IsNot Nothing) Then
+            rowFilter = rowFilter & " AND " & otherConditions
+        End If
+
+        Dim latest As Integer = 0
+
+        For Each dr As DataRow In sourceDataTable.Select(rowFilter)
+
+            'A row with no iteration applies to every iteration, including this one
+            If (dr(DATASHEET_ITERATION_COLUMN_NAME) Is DBNull.Value) Then
+                Return iteration
+            End If
+
+            latest = Math.Max(latest, CInt(dr(DATASHEET_ITERATION_COLUMN_NAME)))
+
+        Next
+
+        If (latest = 0) Then
+            Return iteration
+        End If
+
+        If (latest < iteration) Then
+
+            If (Not m_EarlierIterationInputs.ContainsKey(sourceDataTable.TableName)) Then
+                m_EarlierIterationInputs.Add(sourceDataTable.TableName, New SortedDictionary(Of Integer, Integer))
+            End If
+
+            m_EarlierIterationInputs(sourceDataTable.TableName)(iteration) = latest
+
+        End If
+
+        Return latest
+
+    End Function
+
+    ''' <summary>
+    ''' Clears the record of iterations that used an earlier iteration's input data
+    ''' </summary>
+    Public Sub ClearEarlierIterationInputs()
+        m_EarlierIterationInputs.Clear()
+    End Sub
+
+    ''' <summary>
+    ''' Gets the record of iterations that used an earlier iteration's input data
+    ''' </summary>
+    ''' <returns>For each input datasheet name: iteration -> the earlier iteration whose data it used</returns>
+    Public Function GetEarlierIterationInputs() As Dictionary(Of String, SortedDictionary(Of Integer, Integer))
+        Return m_EarlierIterationInputs
+    End Function
+
+    ''' <summary>
+    ''' Describes the iterations that used an earlier iteration's input data, for the run log
+    ''' </summary>
+    ''' <param name="earlierIterations">Iteration -> the earlier iteration whose data it used</param>
+    ''' <returns>
+    ''' The start of a run log message, to be followed by the names of the inputs.  For example:
+    ''' "Iterations 2-10 use the input data for iteration 1, because they have no data of their own in: "
+    ''' </returns>
+    Public Function DescribeEarlierIterationInputs(ByVal earlierIterations As SortedDictionary(Of Integer, Integer)) As String
+
+        Dim bySource As New SortedDictionary(Of Integer, List(Of Integer))
+
+        For Each kvp As KeyValuePair(Of Integer, Integer) In earlierIterations
+
+            If (Not bySource.ContainsKey(kvp.Value)) Then
+                bySource.Add(kvp.Value, New List(Of Integer))
+            End If
+
+            bySource(kvp.Value).Add(kvp.Key)
+
+        Next
+
+        Dim parts As New List(Of String)
+
+        For Each kvp As KeyValuePair(Of Integer, List(Of Integer)) In bySource
+
+            If (kvp.Value.Count = 1) Then
+                parts.Add(String.Format("iteration {0} uses the input data for iteration {1}", kvp.Value(0), kvp.Key))
+            Else
+                parts.Add(String.Format("iterations {0} use the input data for iteration {1}", FormatIterationRanges(kvp.Value), kvp.Key))
+            End If
+
+        Next
+
+        Dim description As String = String.Join("; ", parts)
+        description = Char.ToUpperInvariant(description(0)) & description.Substring(1)
+
+        If (earlierIterations.Count = 1) Then
+            Return description & ", because it has no data of its own in: "
+        Else
+            Return description & ", because they have no data of their own in: "
+        End If
+
+    End Function
+
+    ''' <summary>
+    ''' Formats a sorted list of iterations as ranges, for example "2-4, 6, 8-10"
+    ''' </summary>
+    Private Function FormatIterationRanges(ByVal iterations As List(Of Integer)) As String
+
+        Dim ranges As New List(Of String)
+        Dim first As Integer = iterations(0)
+        Dim last As Integer = iterations(0)
+
+        For i As Integer = 1 To iterations.Count
+
+            If (i < iterations.Count AndAlso iterations(i) = last + 1) Then
+                last = iterations(i)
+                Continue For
+            End If
+
+            If (first = last) Then
+                ranges.Add(first.ToString())
+            Else
+                ranges.Add(String.Format("{0}-{1}", first, last))
+            End If
+
+            If (i < iterations.Count) Then
+                first = iterations(i)
+                last = iterations(i)
+            End If
+
+        Next
+
+        Return String.Join(", ", ranges)
+
+    End Function
 
 End Module

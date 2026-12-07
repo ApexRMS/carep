@@ -41,12 +41,29 @@ Class CAREPTransformer
 
         MyBase.Initialize()
 
+        ClearEarlierIterationInputs()
+
         Me.InitializeModel()
         Me.InitializeInputTables()
         Me.InitializeDefinitions()
         Me.InitializeModelVariables()
         Me.InitializeOutputTables()
         Me.TimestepUnits = "Julian Day"
+
+    End Sub
+
+    ''' <summary>
+    ''' Overrides Transform
+    ''' </summary>
+    ''' <remarks>
+    ''' Once all of this run's iterations are done, reports any iterations that used an earlier iteration's input
+    ''' data.  When SyncroSim splits a run into jobs, each job reports its own iterations and SyncroSim adds each
+    ''' job's log to the run log.
+    ''' </remarks>
+    Public Overrides Sub Transform()
+
+        MyBase.Transform()
+        Me.ReportEarlierIterationInputs()
 
     End Sub
 
@@ -1911,6 +1928,50 @@ Class CAREPTransformer
 
 
         Return bWean
+
+    End Function
+
+    ''' <summary>
+    ''' Adds information to the run log about iterations that had no input data of their own
+    ''' </summary>
+    ''' <remarks>
+    ''' An iteration with no rows of its own in an input uses the rows for the most recent earlier iteration that has
+    ''' them (see GetSourceIteration).  Inputs where the same iterations use the same earlier iterations are reported
+    ''' together, so the log gets one line for each pattern rather than one for each input.
+    ''' </remarks>
+    Private Sub ReportEarlierIterationInputs()
+
+        Dim messages As New SortedDictionary(Of String, List(Of String))
+
+        For Each kvp As KeyValuePair(Of String, SortedDictionary(Of Integer, Integer)) In GetEarlierIterationInputs()
+
+            Dim message As String = DescribeEarlierIterationInputs(kvp.Value)
+
+            If (Not messages.ContainsKey(message)) Then
+                messages.Add(message, New List(Of String))
+            End If
+
+            messages(message).Add(Me.GetInputDisplayName(kvp.Key))
+
+        Next
+
+        For Each kvp As KeyValuePair(Of String, List(Of String)) In messages
+            kvp.Value.Sort(StringComparer.OrdinalIgnoreCase)
+            Me.RecordStatus(StatusType.Information, kvp.Key & String.Join(", ", kvp.Value))
+        Next
+
+    End Sub
+
+    ''' <summary>
+    ''' Gets the display name of an input datasheet, or its name if it is not found
+    ''' </summary>
+    Private Function GetInputDisplayName(ByVal dataSheetName As String) As String
+
+        Try
+            Return Me.ResultScenario.GetDataSheet(dataSheetName).DisplayName
+        Catch
+            Return dataSheetName
+        End Try
 
     End Function
 
