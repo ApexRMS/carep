@@ -758,9 +758,7 @@
 	</layout>
 
 	<layout type="Chart">
-		<group name="SnowDepth" displayName="Snow Depth">
-			<item name="SnowDepth" displayName="Snow Depth" dataSheet="OutStratumTimestep" column="SNODEP" filter="StratumId|StratumLabelXId|StratumLabelYId|StratumLabelZId"/>
-		</group>
+		<item name="SnowDepth" displayName="Snow Depth" dataSheet="OutStratumTimestep" column="SNODEP" filter="StratumId|StratumLabelXId|StratumLabelYId|StratumLabelZId"/>
 		<group name="AnimalWeight" displayName="Animal Weight">
 			<item name="WTBODY" displayName="WTBODY: Body Wt. (kg)" dataSheet="OutTimestep" column="WTBODY"/>
 			<item name="WTCALF" displayName="WTCALF: Calf Wt. (kg)" dataSheet="OutTimestep" column="WTCALF"/>
