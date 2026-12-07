@@ -1336,10 +1336,14 @@ Partial Class CAREPTransformer
         End If
 
 
-        'Special case:  If there is no data for IN_PREGLAC, then USERWEAN and USERPREG should be set to True
-        Dim query As String = String.Format("Iteration = {0}", nRun)
+        'Special case:  If there is no data for IN_PREGLAC, then USERWEAN and USERPREG should be set to True.
+        'Check the same rows the PREGLAC model variables loaded: rows with no iteration, or the rows for the most
+        'recent iteration that has data (see GetSourceIteration).  Checking only this iteration's rows would force
+        'these flags to True for iterations that use an earlier iteration's data, or data with no iteration.
+        Dim sourceIteration As Integer = GetSourceIteration(Me.dtIN_PREGLAC, nRun, Nothing)
+        Dim query As String = String.Format("Iteration = {0} OR Iteration IS NULL", sourceIteration)
         Dim rows() As DataRow = Me.dtIN_PREGLAC.Select(query)
-        Debug.Assert(rows.Count = 0 Or rows.Count = 1)
+        Debug.Assert(rows.Count <= 2)
 
         If (rows.Count = 0) Then
             PREGLAC_USERPREG = True
