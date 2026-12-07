@@ -24,21 +24,14 @@ Partial Class CAREPUpdates
     <Update(0.101, "This is the final update to move from v2 to v3")>
     Public Shared Sub Update_0_101(ByVal store As DataStore)
 
+        'Object names can no longer contain underscores.  This has to happen before the prefix change:
+        'RenameTable() also renames the primary key to <name after the prefix>Id, so with the underscore
+        'still in the name ACT_PEM_ID would become ACTId instead of ACTPEMId.
+        RenameTable(store, "CAREP_ACT_PEM", "CAREP_ACTPEM")
+
+        'This also renames each primary key to the v3 <DataSheetName>Id convention (for example,
+        'SnowDepthID -> SNODEPId and StratumLabelXID -> StratumLabelXId), so no explicit renames are needed.
         RenameTablesWithPrefix(store, "CAREP_", "carep_")
-
-        'Object names can no longer contain underscores
-        If (store.TableExists("carep_ACT_PEM")) Then
-            store.ExecuteNonQuery("ALTER TABLE carep_ACT_PEM RENAME TO carep_ACTPEM")
-        End If
-
-        'Primary key names now follow the <DataSheetName>Id convention
-        If (store.TableExists("carep_SNODEP")) Then
-            store.ExecuteNonQuery("ALTER TABLE carep_SNODEP RENAME COLUMN SnowDepthID TO SNODEPId")
-        End If
-
-        If (store.TableExists("carep_ACTPEM")) Then
-            store.ExecuteNonQuery("ALTER TABLE carep_ACTPEM RENAME COLUMN ACT_PEM_ID TO ACTPEMId")
-        End If
 
         If (store.TableExists("carep_OTHER")) Then
 
@@ -98,7 +91,38 @@ Partial Class CAREPUpdates
 
         Next
 
-        store.ExecuteNonQuery("UPDATE core_Chart SET Criteria = REPLACE(Criteria, 'CAREP_', 'carep_')")
+        'Chart selections are saved under the chart variable names.  In v2 these were the chart item
+        'names (e.g. "WTBODY: Body Wt. (kg)") but in v3 they are namespaced object names (e.g. carep_WTBODY).
+        'The core update has already uppercased the criteria, and RenameChartVariable does the same.
+        'Note that the include data keys end with the datasheet name (e.g. CAREP_STRATUM) and these are
+        'already correct because the v3 table names are the same when uppercased.
+        Dim chartVariables As String(,) = New String(,) {
+            {"Snow Depth",                            "carep_SnowDepth"},
+            {"WTBODY: Body Wt. (kg)",                 "carep_WTBODY"},
+            {"WTCALF: Calf Wt. (kg)",                 "carep_WTCALF"},
+            {"WTFAT: Fat Wt. (kg)",                   "carep_WTFAT"},
+            {"WTFET: Fetus Wt. (kg)",                 "carep_WTFET"},
+            {"WTGUT: Gut Contents Wt. (kg)",          "carep_WTGUT"},
+            {"WTPRO: Dry protein Wt. (kg)",           "carep_WTPRO"},
+            {"FI [p]: Total Forage Intake (g/d)",     "carep_FIp"},
+            {"BYMEI [p]: Bypass MEI (kJ/d)",          "carep_BYMEIp"},
+            {"CCMEI [p]: CC MEI (kJ/d)",              "carep_CCMEIp"},
+            {"CWMEI [p]: CW MEI (kJ/d)",              "carep_CWMEIp"},
+            {"MEI [p]: Total MEI (kJ/d)",             "carep_MEIp"},
+            {"QM: Metabolizability Coeff. (propn)",   "carep_QM"},
+            {"BYMNI [p]: Bypass MNI (g/d)",           "carep_BYMNIp"},
+            {"CWMNI [p]: Cell Wall MNI (g/d)",        "carep_CWMNIp"},
+            {"DPMNI [p]: Degradable MNI (g/d)",       "carep_DPMNIp"},
+            {"MCMNI [p]: Microbial MNI (g/d)",        "carep_MCMNIp"},
+            {"MNI [p]: Total MNI (g/d)",              "carep_MNIp"},
+            {"UPMNI [p]: Undegradable MNI (g/d)",     "carep_UPMNIp"},
+            {"TMLKPR: Target Milk Prod. (l/d)",       "carep_TMLKPR"},
+            {"TMLKPRWT: Target Milk Prod. (ml/kg-d)", "carep_TMLKPRWT"}
+        }
+
+        For i As Integer = 0 To chartVariables.GetLength(0) - 1
+            RenameChartVariable(store, chartVariables(i, 0), chartVariables(i, 1))
+        Next
 
     End Sub
 
