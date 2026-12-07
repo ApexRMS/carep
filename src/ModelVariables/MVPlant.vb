@@ -76,9 +76,12 @@ Class MVPlant
     ''' <remarks>Overrides method in base class to convert Year and Jday in source data to timestep</remarks>
     Public Overrides Sub Load(ByVal sourceFilterValues As Integer())
 
+        'Load the rows for the most recent iteration that has data (see GetSourceIteration in ModelUtilities)
+
         Dim sourceDataView As New DataView
         sourceDataView.Table = Me.SourceDataTable
-        sourceDataView.RowFilter = String.Format("(Iteration={0} OR Iteration IS NULL)", sourceFilterValues(0))
+        Dim sourceIteration As Integer = GetSourceIteration(sourceDataView.Table, sourceFilterValues(0), Nothing)
+        sourceDataView.RowFilter = String.Format("(Iteration={0} OR Iteration IS NULL)", sourceIteration)
 
         If sourceDataView.Count > 0 Then
 
