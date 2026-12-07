@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<package name="carep" displayName="Simulates the energy and protein dynamics of caribou" description="Simulates the energy and protein dynamics of caribou" version="3.0.0" minSyncroSimVersion="3.1.0" url="https://github.com/ApexRMS/carep">
+<package name="carep" displayName="carep" description="Simulates the energy and protein dynamics of caribou" version="3.0.0" minSyncroSimVersion="3.2.2" url="https://github.com/ApexRMS/carep">
 
 	<dataSheet name="StratumLabelX" displayName="Vegetation Type" dataScope="Project" displayMember="Name">
 		<column name="Name" dataType="String"/>
@@ -676,7 +676,7 @@
 		<dataSheet name="ACT"></dataSheet>
 	</dataFeed>
 
-	<transformer name="Main" displayName="Caribou Energy Protein" className="SyncroSim.CaribouEnergyProtein.CAREPTransformer" classAssembly="SyncroSim.CaribouEnergyProtein">
+	<transformer name="Main" displayName="Simulate Protein Dynamics" className="SyncroSim.CaribouEnergyProtein.CAREPTransformer" classAssembly="SyncroSim.CaribouEnergyProtein">
 		<dataSheet name="RunControl" type="Input"/>
 		<dataSheet name="SNODEP" type="Input"/>
 		<dataSheet name="ACTPEM" type="Input"/>
@@ -723,36 +723,34 @@
 
 	<layout type="Scenario">
 		<item name="RunControl"/>
-		<group name="Advanced" displayName="Advanced">
-			<item name="SNODEP"/>
-			<item name="ActivityBudget"/>
-			<group name="ForageandDiet" displayName="Forage and Diet">
-				<item name="FB"/>
-				<item name="DIET"/>
-			</group>
-			<group name="ForageQuality" displayName="Forage Quality">
-				<item name="ADF"/>
-				<item name="BSA"/>
-				<item name="NDF"/>
-				<item name="PNIT"/>
-				<item name="PDEG"/>
-			</group>
-			<group name="InitialConditions" displayName="Initial Conditions">
-				<item name="RUMEN"/>
-			</group>
-			<group name="RatesandEfficiencies" displayName="Rates and Efficiencies">
-				<item name="KP"/>
-				<item name="PCCIBY"/>
-				<item name="PCMAX"/>
-				<item name="AR"/>
-				<item name="StageInput"/>
-			</group>
-			<item name="PTARSUM"/>
-			<item name="PARA"/>
-			<item name="Location"/>
-			<item name="PREGLAC"/>
-			<item name="OTHER"/>
+		<item name="SNODEP"/>
+		<item name="ActivityBudget"/>
+		<group name="ForageandDiet" displayName="Forage and Diet">
+			<item name="FB"/>
+			<item name="DIET"/>
 		</group>
+		<group name="ForageQuality" displayName="Forage Quality">
+			<item name="ADF"/>
+			<item name="BSA"/>
+			<item name="NDF"/>
+			<item name="PNIT"/>
+			<item name="PDEG"/>
+		</group>
+		<group name="InitialConditions" displayName="Initial Conditions">
+			<item name="RUMEN"/>
+		</group>
+		<group name="RatesandEfficiencies" displayName="Rates and Efficiencies">
+			<item name="KP"/>
+			<item name="PCCIBY"/>
+			<item name="PCMAX"/>
+			<item name="AR"/>
+			<item name="StageInput"/>
+		</group>
+		<item name="PTARSUM"/>
+		<item name="PARA"/>
+		<item name="Location"/>
+		<item name="PREGLAC"/>
+		<item name="OTHER"/>
 	</layout>
 
 	<layout type="Export">
