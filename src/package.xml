@@ -195,21 +195,21 @@
 	</dataSheet>
 
 	<dataSheet name="PREGLAC" displayName="Pregnancy and Lactation" hasIteration="True">
-		<column name="USERPREG" displayName="USERPREG: (User Set Pregnancy)" dataType="Boolean" autoSizeMode="None" width="150"/>
-		<column name="USERWEAN" displayName="USERWEAN: (User Set Weaning)" dataType="Boolean" autoSizeMode="None" width="150"/>
-		<column name="THPREGWT" displayName="THPREGWT: Pregnancy body weight threshold (kg)" dataType="Double" validationType="Decimal" allowDbNull="False" autoSizeMode="None" width="150"/>
-		<column name="THPCWTGN" displayName="THPCWTGN: Post Natal Threshold Calf Daily Weight Gain (g)" dataType="Double" validationType="Decimal" allowDbNull="False" autoSizeMode="None" width="150"/>
-		<column name="PSTD" displayName="PSTD: Post natal start averaging day (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
-		<column name="PEND" displayName="PEND: Post natal end averaging day (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
-		<column name="POWEAND" displayName="POWEAND: Post natal wean date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
-		<column name="THSPRTGN" displayName="THSPRTGN: Summer threshold cow daily protein gain (g)" dataType="Double" validationType="Decimal" allowDbNull="False" autoSizeMode="None" width="150"/>
-		<column name="SSTD" displayName="SSTD: Summer start averaging date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
-		<column name="SEND" displayName="SEND: Summer end averaging date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
-		<column name="SWEAND" displayName="SWEAND: Summer wean date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
-		<column name="THFMNCWT" displayName="THFMNCWT: Fall Threshold extended weaner minimum calf weight (kg)" dataType="Double" validationType="Decimal" allowDbNull="False" autoSizeMode="None" width="150"/>
-		<column name="FALLD" displayName="FALLD: Fall threshold check date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
-		<column name="EAWEAND" displayName="EAWEAND: Early wean Date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
-		<column name="NOWEAND" displayName="NOWEAND: Normal wean date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1" autoSizeMode="None" width="150"/>
+		<column name="USERPREG" displayName="USERPREG: (User Set Pregnancy)" dataType="Boolean"/>
+		<column name="USERWEAN" displayName="USERWEAN: (User Set Weaning)" dataType="Boolean"/>
+		<column name="THPREGWT" displayName="THPREGWT: Pregnancy body weight threshold (kg)" dataType="Double" validationType="Decimal" allowDbNull="False"/>
+		<column name="THPCWTGN" displayName="THPCWTGN: Post Natal Threshold Calf Daily Weight Gain (g)" dataType="Double" validationType="Decimal" allowDbNull="False"/>
+		<column name="PSTD" displayName="PSTD: Post natal start averaging day (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
+		<column name="PEND" displayName="PEND: Post natal end averaging day (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
+		<column name="POWEAND" displayName="POWEAND: Post natal wean date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
+		<column name="THSPRTGN" displayName="THSPRTGN: Summer threshold cow daily protein gain (g)" dataType="Double" validationType="Decimal" allowDbNull="False"/>
+		<column name="SSTD" displayName="SSTD: Summer start averaging date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
+		<column name="SEND" displayName="SEND: Summer end averaging date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
+		<column name="SWEAND" displayName="SWEAND: Summer wean date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
+		<column name="THFMNCWT" displayName="THFMNCWT: Fall Threshold extended weaner minimum calf weight (kg)" dataType="Double" validationType="Decimal" allowDbNull="False"/>
+		<column name="FALLD" displayName="FALLD: Fall threshold check date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
+		<column name="EAWEAND" displayName="EAWEAND: Early wean Date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
+		<column name="NOWEAND" displayName="NOWEAND: Normal wean date (days after birth)" dataType="Integer" validationType="WholeNumber" validationCondition="GreaterEqual" formula1="1"/>
 	</dataSheet>
 
 	<dataSheet name="OTHER" displayName="Other" hasIteration="True">
